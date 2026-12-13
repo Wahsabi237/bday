@@ -235,7 +235,7 @@ const questions = [
 
 // Single result shown at the end (set `image: ""` if you don't want a picture)
 const result = {
-  title: "Starlight Tatari",
+  title: "RINGTAIL",
   image: "elements/RINGTAIL.webp",
   description: "Nom nom nom, you love eating gyatts. Happy Birthday gurkie gurks"
 };
