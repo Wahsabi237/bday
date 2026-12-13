@@ -1,0 +1,251 @@
+.quiz-stage {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 48px 20px 32px;
+  box-sizing: border-box;
+  font-family: "Arial Rounded MT Bold", "Helvetica Rounded", "Trebuchet MS", system-ui, sans-serif;
+}
+
+.quiz-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(20, 14, 40, 0.58);
+  z-index: 0;
+}
+
+.quiz-box {
+  position: relative;
+  z-index: 1;
+  width: min(920px, 94vw);
+  text-align: center;
+  color: #fff;
+}
+
+/* Smaller, slightly raised progress bar */
+.progress-wrap {
+  width: min(680px, 100%);
+  margin: 0 auto 18px;
+}
+
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #ffd426;
+  text-shadow: 0 2px 0 #3a2314;
+}
+
+.progress-track {
+  width: 100%;
+  height: 14px;
+  background: rgba(27, 20, 56, 0.85);
+  border: 2.5px solid #3a2314;
+  border-radius: 999px;
+  box-shadow: 0 3px 0 #3a2314;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(180deg, #ffe45e 0%, #ffd426 55%, #f5b719 100%);
+  border-radius: 999px;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.55);
+  transition: width 0.25s ease;
+}
+
+/* Smaller question text */
+#question-text {
+  margin: 0 auto;
+  max-width: 760px;
+  font-size: clamp(1.35rem, 2.5vw, 1.9rem);
+  line-height: 1.25;
+  color: #fff7d6;
+  text-shadow:
+    0 3px 0 #3a2314,
+    -2px -2px 0 #3a2314,
+    2px -2px 0 #3a2314,
+    -2px 2px 0 #3a2314,
+    2px 2px 0 #3a2314;
+}
+
+/* More square-ey 2x2 choice grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 24px auto 0;
+  width: min(680px, 100%);
+}
+
+button.choice {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 4 / 3;
+  min-height: 150px;
+  padding: 20px 22px;
+  font-family: inherit;
+  font-size: clamp(1.05rem, 1.7vw, 1.3rem);
+  font-weight: 700;
+  line-height: 1.25;
+  border: 4px solid #3a2314;
+  border-radius: 12px;
+  box-shadow:
+    inset 0 4px 0 rgba(255, 255, 255, 0.28),
+    0 6px 0 #3a2314;
+  cursor: pointer;
+  color: #fff;
+  text-shadow: 0 2px 0 rgba(58, 35, 20, 0.8);
+  transition: transform 0.1s ease, filter 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+button.choice:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #3a2314;
+}
+
+/* Opacity-ed hover image inside the button */
+.choice-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
+  transition: opacity 0.2s ease;
+}
+
+button.choice:hover .choice-bg {
+  opacity: 0.35;
+}
+
+/* Keeps the button text crisp above the image */
+.choice-label {
+  position: relative;
+  z-index: 1;
+}
+
+/* Base colors */
+.choice.c0 { background: #e21b3c; }
+.choice.c1 { background: #1368ce; }
+.choice.c2 { background: #d89e00; }
+.choice.c3 { background: #26890c; }
+
+/* Personalize each tile's :hover here */
+.choice.c0:hover {
+  filter: brightness(1.08);
+  transform: translateY(-3px);
+}
+
+.choice.c1:hover {
+  filter: brightness(1.08);
+  transform: translateY(-3px);
+}
+
+.choice.c2:hover {
+  filter: brightness(1.08);
+  transform: translateY(-3px);
+}
+
+.choice.c3:hover {
+  filter: brightness(1.08);
+  transform: translateY(-3px);
+}
+
+/* Result screen */
+.result-card {
+  max-width: 720px;
+  margin: 0 auto 24px;
+  background: rgba(27, 20, 56, 0.88);
+  border: 4px solid #3a2314;
+  border-radius: 18px;
+  padding: 32px;
+  box-shadow: 0 8px 0 #3a2314;
+}
+
+.result-label {
+  color: #fff7d6;
+  font-size: 1.1rem;
+  opacity: 0.9;
+}
+
+.result-img {
+  display: block;
+  max-width: 260px;
+  width: 100%;
+  height: auto;
+  margin: 16px auto;
+  border-radius: 14px;
+  border: 3px solid #3a2314;
+  box-shadow: 0 5px 0 #3a2314;
+}
+
+.result-title {
+  color: #ffd426;
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  margin: 8px 0 12px;
+  text-shadow: 0 3px 0 #3a2314;
+}
+
+#result-desc {
+  margin: 0;
+  font-size: 1.2rem;
+  line-height: 1.45;
+  color: #fff;
+}
+
+#restart-btn {
+  aspect-ratio: auto;
+  min-height: 64px;
+  padding: 16px 36px;
+  margin: 0 auto;
+}
+
+.hidden {
+  display: none;
+}
+
+@media (max-width: 680px) {
+  .quiz-stage {
+    padding-top: 28px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  button.choice {
+    aspect-ratio: auto;
+    min-height: 92px;
+    padding: 18px;
+  }
+}
+
+/* Makes the choice vanish and unclickable on hover */
+button.choice.vanish-hover {
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+button.choice.vanished {
+  opacity: 0;
+  transform: scale(0.85);
+  pointer-events: none;
+  transition: opacity 2.0s ease, transform 2.0s ease;
+}
+
+.choice-bg.has-default {
+  opacity: 0.35;
+}

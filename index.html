@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Intro to WWW & HTML5 -->
+<title>Which Tata are you?</title>
+<link rel="stylesheet" href="style.css">
+
+<body>
+
+  <!-- Header & Navigation (same dark charcoal background as page) -->
+  <header>
+      
+    <div class="header-buttons">
+      <a href="index.html" alt="Logo">
+        <img src="elements/logo.webp" alt="LogoPic">
+      </a>
+      
+      <a href="index.html" >
+        <img src="elements/home_v2.webp" alt="HomePic"
+        <img src="elements/home_active_v2.webp" alt="HomePicActive">
+      </a>
+
+      <a href="index.html" >
+        <img src="elements/game_active_v2.webp" alt="FeaturesPic">
+      </a>
+
+      <a href="index.html" >
+        <img src="elements/pay_active_v3.lossless.png" alt="ShopPic">
+      </a>
+
+      <a href="index.html" >
+        <img src="elements/creatorZone.lossless.png" alt="CreatorPic">
+      </a>
+
+      <a href="index.html" >
+        <img src="elements/fan_guide.lossless.png" alt="FanguidePic">
+      </a>
+    </div>
+      
+  </header>
+  
+
+  <div class="pc_continer_overflow_bg">
+    <video id="section_wrapper_home_bg_video" poster="elements/home_bg.webp" autoplay muted loop playsinline preload="auto">
+    <source src="elements/home_video_pc.mp4" type="video/mp4">
+    </video>
+
+    <div class="Main_Heading">
+      <p class="p1">Which Tatari are you?</p>
+      <p class="p2">Take the quiz!</p>
+      <a href="Quiz.html" class="btn">START HERE</a>
+    </div>
+    
+</div>
+
+<script>
+  const bgVideo = document.getElementById('section_wrapper_home_bg_video');
+  bgVideo.muted = true;
+  bgVideo.play().catch(error => {
+    console.log("Autoplay blocked:", error);
+  });
+</script>
+
+
+
+
+
+</body>
+</html>
