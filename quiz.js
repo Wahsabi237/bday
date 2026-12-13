@@ -59,8 +59,8 @@ const questions = [
     options: [
       { label: "1", image: "elements/choices/fitOne.jpg" },
       { label: "2", image: "elements/choices/fitTwo.jpg" },
-      { label: "3", image: "elements/choices/fitThree.jpg" },
-      { label: "4", image: "elements/choices/fitFour.jpg" }
+      { label: "3", image: "elements/choices/fitThree.png" },
+      { label: "4", image: "elements/choices/fitFour.png" }
     ]
   },
   {
