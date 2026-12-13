@@ -237,7 +237,7 @@ const questions = [
 const result = {
   title: "Starlight Tatari",
   image: "elements/RINGTAIL.webp",
-  description: "Every choice led you right here—swap in your own title, image, and description whenever you're ready."
+  description: "Nom nom nom, you love eating gyatts. Happy Birthday gurkie gurks"
 };
 
 let index = 0;
